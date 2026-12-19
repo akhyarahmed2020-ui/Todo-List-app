@@ -13,7 +13,20 @@ import { restore } from './storage.js';
 function revealFocused() {
   var el = document.activeElement;
   if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-  try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+  // Scroll only the sheet the field sits in, never the page itself.
+  var box = el.parentElement;
+  while (box && box !== document.body) {
+    var oy = getComputedStyle(box).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && box.scrollHeight > box.clientHeight) break;
+    box = box.parentElement;
+  }
+  if (!box || box === document.body) return;
+  var b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+  var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  var top = Math.max(b.top, 0) + 12, bottom = Math.min(b.bottom, vh) - 12;
+  // A field that fits is centred; a tall one (notes) is lined up with the top.
+  var delta = r.height <= bottom - top ? (r.top + r.bottom) / 2 - (top + bottom) / 2 : r.top - top;
+  if (Math.abs(delta) > 4) box.scrollBy({ top: delta, behavior: 'smooth' });
 }
 var revealTimer = null;
 function revealSoon() { clearTimeout(revealTimer); revealTimer = setTimeout(revealFocused, 250); }
