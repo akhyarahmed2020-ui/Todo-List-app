@@ -455,7 +455,8 @@ export class Planner extends Component {
 // the whole screen; on wide screens it becomes a centred 412 x 915 phone shape.
 export function frameFor() {
   var vw = window.innerWidth || 412, vh = window.innerHeight || 915;
-  if (vw / vh < 0.62) { var k = vw / 412; return { k: k, h: vh / k, radius: 0, x: 0, y: 0 }; }
+  // Phones always fill the width, even while the keyboard makes the view short.
+  if (vw < 600 || vw / vh < 0.62) { var k = vw / 412; return { k: k, h: vh / k, radius: 0, x: 0, y: 0 }; }
   var kk = Math.min(vw / 412, (vh - 24) / 915);
   return { k: kk, h: 915, radius: 40, x: (vw - 412 * kk) / 2, y: (vh - 915 * kk) / 2 };
 }
