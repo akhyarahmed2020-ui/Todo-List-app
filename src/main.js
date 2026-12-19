@@ -9,6 +9,21 @@ import './app.css';
 import { Planner } from './planner.js';
 import { restore } from './storage.js';
 
+// Keep the field being typed in visible above the keyboard.
+function revealFocused() {
+  var el = document.activeElement;
+  if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+  try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+}
+var revealTimer = null;
+function revealSoon() { clearTimeout(revealTimer); revealTimer = setTimeout(revealFocused, 250); }
+document.addEventListener('focusin', revealSoon);
+window.addEventListener('resize', revealSoon);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', revealSoon);
+document.addEventListener('input', function (e) {
+  if (e.target && e.target.tagName === 'TEXTAREA') revealSoon();
+});
+
 restore().then(function () {
   var planner = null;
   render(h(Planner, { ref: function (r) { planner = r; } }), document.getElementById('app'));
