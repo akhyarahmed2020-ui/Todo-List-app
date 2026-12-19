@@ -455,7 +455,12 @@ export class Planner extends Component {
 // the whole screen; on wide screens it becomes a centred 412 x 915 phone shape.
 export function frameFor() {
   var vw = window.innerWidth || 412, vh = window.innerHeight || 915;
-  if (vw / vh < 0.62) { var k = vw / 412; return { k: k, h: vh / k, radius: 0, x: 0, y: 0 }; }
+  // If the view is already shorter than the screen, Android has placed it
+  // between the status and navigation bars, so safe-area insets would be
+  // counted twice. Only use them when the view really runs under the bars.
+  var sh = (window.screen && window.screen.height) || vh;
+  var insets = sh - vh < 20;
+  if (vw / vh < 0.62) { var k = vw / 412; return { k: k, h: vh / k, radius: 0, x: 0, y: 0, insets: insets }; }
   var kk = Math.min(vw / 412, (vh - 24) / 915);
-  return { k: kk, h: 915, radius: 40, x: (vw - 412 * kk) / 2, y: (vh - 915 * kk) / 2 };
+  return { k: kk, h: 915, radius: 40, x: (vw - 412 * kk) / 2, y: (vh - 915 * kk) / 2, insets: insets };
 }
