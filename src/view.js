@@ -1,7 +1,7 @@
 import { html } from 'htm/preact';
 
 export function view(v, f) {
-  return html`<div class="frame" style="left: ${f.x}px; top: ${f.y}px; transform: scale(${f.k}); --k: ${f.k}; --pad-top: ${f.radius ? 40 : 10}px; --pad-bottom: ${f.radius ? 28 : 10}px${f.insets ? '' : '; --safe-top: 0px; --safe-bottom: 0px'}"><div data-root="1" onPointerDown=${v.onDown} onPointerMove=${v.onMove} onPointerUp=${v.onUp} onPointerCancel=${v.onCancel} style="position: relative; width: 412px; height: ${v.frameH}px; border-radius: ${v.frameRadius}px; overflow: hidden; touch-action: pan-y; background: ${v.rootBg}; font-family: Inter, system-ui, sans-serif; color: #F4F4F6; font-size: 14px; line-height: 1.35">
+  return html`<div class="frame" style="left: ${f.x}px; top: ${f.y}px; transform: scale(${f.k}); --k: ${f.k}; --pad-top: ${f.radius ? 40 : 10}px; --pad-bottom: ${f.radius ? 28 : 10}px"><div data-root="1" onPointerDown=${v.onDown} onPointerMove=${v.onMove} onPointerUp=${v.onUp} onPointerCancel=${v.onCancel} style="position: relative; width: 412px; height: ${v.frameH}px; border-radius: ${v.frameRadius}px; overflow: hidden; touch-action: pan-y; background: ${v.rootBg}; font-family: Inter, system-ui, sans-serif; color: #F4F4F6; font-size: 14px; line-height: 1.35">
 
   ${v.isMain ? html`
   <div style="position: absolute; inset: 0; padding: calc(var(--safe-top) + var(--pad-top)) 10px calc(var(--safe-bottom) + var(--pad-bottom)); display: grid; grid-template-rows: auto minmax(0, 48fr) minmax(0, 15fr) minmax(0, 33fr); gap: 10px">
