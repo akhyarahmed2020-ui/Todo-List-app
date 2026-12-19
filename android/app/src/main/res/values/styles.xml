@@ -13,11 +13,6 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
-        <!-- Match the app's own background so the area behind the system bars blends in -->
-        <item name="android:windowBackground">@color/orbitBackground</item>
-        <item name="android:statusBarColor">@color/orbitBackground</item>
-        <item name="android:navigationBarColor">@color/orbitBackground</item>
-        <item name="android:windowLightStatusBar">false</item>
     </style>
 
 
