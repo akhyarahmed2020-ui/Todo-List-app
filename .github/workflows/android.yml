@@ -1,0 +1,78 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      ORBIT_VERSION_CODE: ${{ github.run_number }}
+      ORBIT_VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      # The ubuntu-latest runner already has the Android SDK (ANDROID_HOME).
+
+      - name: Build the web app
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      # Optional: sign with your own key by adding these repository secrets.
+      # Without them the build uses android/keystore/orbit-debug.jks.
+      - name: Use signing key from secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.ORBIT_KEYSTORE_B64 }}
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/orbit.jks"
+          echo "ORBIT_KEYSTORE=$RUNNER_TEMP/orbit.jks" >> "$GITHUB_ENV"
+          echo "ORBIT_KEYSTORE_PASSWORD=${{ secrets.ORBIT_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "ORBIT_KEY_ALIAS=${{ secrets.ORBIT_KEY_ALIAS }}" >> "$GITHUB_ENV"
+          echo "ORBIT_KEY_PASSWORD=${{ secrets.ORBIT_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk "../out/Orbit-$ORBIT_VERSION_NAME.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-${{ env.ORBIT_VERSION_NAME }}
+          path: out/*.apk
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$ORBIT_VERSION_NAME" out/*.apk \
+            --target "$GITHUB_SHA" \
+            --title "Orbit $ORBIT_VERSION_NAME" \
+            --notes "Download **Orbit-$ORBIT_VERSION_NAME.apk** below on your phone, open it and tap Install. If Android asks, allow your browser to install unknown apps. Installing over an older Orbit keeps your data."
