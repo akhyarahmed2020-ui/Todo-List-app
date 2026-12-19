@@ -1,10 +1,10 @@
 import { html } from 'htm/preact';
 
 export function view(v, f) {
-  return html`<div class="frame" style="left: ${f.x}px; top: ${f.y}px; transform: scale(${f.k}); --k: ${f.k}"><div data-root="1" onPointerDown=${v.onDown} onPointerMove=${v.onMove} onPointerUp=${v.onUp} onPointerCancel=${v.onCancel} style="position: relative; width: 412px; height: ${v.frameH}px; border-radius: ${v.frameRadius}px; overflow: hidden; touch-action: pan-y; background: ${v.rootBg}; font-family: Inter, system-ui, sans-serif; color: #F4F4F6; font-size: 14px; line-height: 1.35">
+  return html`<div class="frame" style="left: ${f.x}px; top: ${f.y}px; transform: scale(${f.k}); --k: ${f.k}; --pad-top: ${f.radius ? 40 : 10}px; --pad-bottom: ${f.radius ? 28 : 10}px"><div data-root="1" onPointerDown=${v.onDown} onPointerMove=${v.onMove} onPointerUp=${v.onUp} onPointerCancel=${v.onCancel} style="position: relative; width: 412px; height: ${v.frameH}px; border-radius: ${v.frameRadius}px; overflow: hidden; touch-action: pan-y; background: ${v.rootBg}; font-family: Inter, system-ui, sans-serif; color: #F4F4F6; font-size: 14px; line-height: 1.35">
 
   ${v.isMain ? html`
-  <div style="position: absolute; inset: 0; padding: max(40px, calc(var(--safe-top) + 10px)) 10px max(28px, calc(var(--safe-bottom) + 10px)); display: grid; grid-template-rows: auto minmax(0, 48fr) minmax(0, 15fr) minmax(0, 33fr); gap: 10px">
+  <div style="position: absolute; inset: 0; padding: calc(var(--safe-top) + var(--pad-top)) 10px calc(var(--safe-bottom) + var(--pad-bottom)); display: grid; grid-template-rows: auto minmax(0, 48fr) minmax(0, 15fr) minmax(0, 33fr); gap: 10px">
   
   <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.012) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 28px rgba(255, 255, 255, 0.03), 0 10px 28px rgba(0, 0, 0, 0.28); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%)">
     <button type="button" onClick=${v.openSettings} aria-label="Settings" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center">
@@ -112,7 +112,7 @@ export function view(v, f) {
 
   
   ${v.isMonth ? html`
-  <div style="position: absolute; inset: 0; padding: max(40px, calc(var(--safe-top) + 10px)) 10px max(28px, calc(var(--safe-bottom) + 10px)); display: flex; flex-direction: column; gap: 10px">
+  <div style="position: absolute; inset: 0; padding: calc(var(--safe-top) + var(--pad-top)) 10px calc(var(--safe-bottom) + var(--pad-bottom)); display: flex; flex-direction: column; gap: 10px">
     <div style="flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.012) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 28px rgba(255, 255, 255, 0.03), 0 10px 28px rgba(0, 0, 0, 0.28); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%)">
       <button type="button" onClick=${v.openMainPage} aria-label="Back to dashboard" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="2"></rect><rect x="14" y="12" width="7" height="9" rx="2"></rect><rect x="3" y="16" width="7" height="5" rx="2"></rect></svg>
@@ -170,7 +170,7 @@ export function view(v, f) {
   ${v.sheetOpen ? html`
     <div style="position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: flex-end; border-radius: ${v.frameRadius ? 35 : 0}px; overflow: hidden">
       <button type="button" onClick=${v.closeSheet} aria-label="Close" style="position: absolute; inset: 0; border: none; background: rgba(0, 0, 0, 0.5); padding: 0"></button>
-      <div role="dialog" aria-modal="true" aria-label=${v.sheetTitle} style="position: relative; max-height: 82%; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 18px 16px max(34px, calc(var(--safe-bottom) + 16px)); border-radius: 30px 30px 0 0; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: none; background: ${v.sheetBg}">
+      <div role="dialog" aria-modal="true" aria-label=${v.sheetTitle} style="position: relative; max-height: 82%; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 18px 16px calc(var(--safe-bottom) + var(--pad-bottom) + 8px); border-radius: 30px 30px 0 0; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: none; background: ${v.sheetBg}">
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
           <h2 style="margin: 0; flex-grow: 1; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">${v.sheetTitle}</h2>
           <button type="button" onClick=${v.closeSheet} aria-label="Close" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; border: none; background: rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center">
