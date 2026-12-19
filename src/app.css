@@ -1,0 +1,12 @@
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0A0A0C;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+a{color:#A77BFF}a:hover{color:#C4A6FF}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #A77BFF;outline-offset:2px}
+#app{position:fixed;inset:0;overflow:hidden}
+/* The design is laid out at 412 CSS px wide and scaled to the screen. */
+.frame{position:absolute;transform-origin:0 0;
+  /* Safe areas in frame units: Capacitor injects --safe-area-inset-* on Android, env() covers browsers. */
+  --safe-top:calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) / var(--k, 1));
+  --safe-bottom:calc(max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px)) / var(--k, 1))}

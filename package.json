@@ -1,0 +1,26 @@
+{
+  "name": "orbit-planner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android:sync": "npm run build && npx cap sync android",
+    "icons": "npx @capacitor/assets@3 generate --android --iconBackgroundColor '#161616' --splashBackgroundColor '#161616' --iconBackgroundColorDark '#161616' --splashBackgroundColorDark '#161616'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@fontsource/inter": "^5.3.2",
+    "htm": "^3.1.1",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "vite": "^7.3.8"
+  }
+}
